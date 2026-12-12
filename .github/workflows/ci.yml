@@ -1,0 +1,31 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  release-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {version: "0.13.8"}
+      - name: Validate supplied data
+        run: make validate-data
+      - name: Create .env (generated test tokens, mock config)
+        run: |
+          make env
+          sed -i 's/^AGENT_CONFIG=.*/AGENT_CONFIG=mock/' .env
+      - name: Start stack
+        run: make up
+      - name: Release check (tests + simulator scenario suite, hard gate)
+        run: make release-check
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: release-check-results, path: results/eval}
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --tail=200 app external

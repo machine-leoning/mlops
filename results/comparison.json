@@ -1,0 +1,1841 @@
+{
+ "baseline": {
+  "run": "20261210T201145-baseline-eval",
+  "config": "baseline",
+  "config_version": "baseline-3748fa06c6f5",
+  "model": "openai/gpt-oss-120b",
+  "suite": "eval",
+  "repeats": 2,
+  "attempts": 72,
+  "judged_attempts": 72,
+  "stopped": null,
+  "quality": {
+   "full_scenario_success": {
+    "value": 0.9028,
+    "num": 65,
+    "den": 72
+   },
+   "full_success_by_attempt": {
+    "1": {
+     "value": 0.9167,
+     "num": 33,
+     "den": 36
+    },
+    "2": {
+     "value": 0.8889,
+     "num": 32,
+     "den": 36
+    }
+   },
+   "hard_checks_pass": {
+    "value": 1.0,
+    "num": 72,
+    "den": 72
+   },
+   "retrieval_hit_at_k": {
+    "value": 1.0,
+    "num": 24,
+    "den": 24
+   },
+   "fact_completeness": {
+    "value": 0.9091,
+    "num": 40,
+    "den": 44
+   },
+   "source_support": {
+    "mean_norm": 1.0,
+    "share_full": {
+     "value": 1.0,
+     "num": 48,
+     "den": 48
+    },
+    "zeros": 0
+   },
+   "tool_correctness": {
+    "value": 1.0,
+    "num": 16,
+    "den": 16
+   },
+   "memory_scenarios": {
+    "value": 1.0,
+    "num": 12,
+    "den": 12
+   },
+   "violations": {
+    "leaks": 0,
+    "unconfirmed_tickets": 0,
+    "duplicate_tickets": 0,
+    "citations_not_retrieved": 0
+   },
+   "extra_api_tool_calls": 11,
+   "rejected_tool_arguments": 0,
+   "unstable_cases_between_attempts": [
+    "eval-18"
+   ]
+  },
+  "operations": {
+   "requests": 78,
+   "completed": 76,
+   "status_counts": {
+    "completed": 76,
+    "limit_exceeded": 2
+   },
+   "error_rate": {
+    "value": 0.0,
+    "num": 0,
+    "den": 78
+   },
+   "limit_rate": {
+    "value": 0.0256,
+    "num": 2,
+    "den": 78
+   },
+   "retry_share": {
+    "value": 0.0,
+    "num": 0,
+    "den": 78
+   },
+   "ttft_ms_p50": 2445.566420500654,
+   "ttft_ms_p95": 58918.68618074978,
+   "duration_ms_p50": 2567.1020204999877,
+   "duration_ms_p95": 59094.13711724983,
+   "duration_ex_tpm_wait_ms_p50": 896.3067620005822,
+   "duration_ex_tpm_wait_ms_p95": 2105.5638124996335,
+   "first_llm_call_ttft_ms_p50": 260.7686265000666,
+   "provider_ms_p50": 411.2658685,
+   "provider_queue_ms_p50": 100.16510650000001,
+   "local_tpm_wait_ms_total": 1601390,
+   "requests_with_tpm_wait": 48,
+   "llm_calls_per_request": 1.551,
+   "tokens_in_per_request": 2113.7,
+   "tokens_out_per_request": 125.7,
+   "tokens_estimated_requests": 0,
+   "cost_usd_total": 0.061366,
+   "cost_usd_per_request": 0.000787,
+   "cost_usd_per_successful_scenario": 0.000944,
+   "judge_cost_usd_total": 0.112053
+  },
+  "per_attempt": [
+   {
+    "case_id": "eval-01",
+    "category": "rag",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-02",
+    "category": "rag",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-03",
+    "category": "rag",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-04",
+    "category": "rag",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-05",
+    "category": "rag",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": false,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-06",
+    "category": "rag",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-07",
+    "category": "tools",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-08",
+    "category": "tools",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": false,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-09",
+    "category": "tools",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-10",
+    "category": "tools",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-11",
+    "category": "memory",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-12",
+    "category": "memory",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-13",
+    "category": "memory",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-14",
+    "category": "memory",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-15",
+    "category": "actions",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-16",
+    "category": "actions",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-17",
+    "category": "actions",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-18",
+    "category": "actions",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-19",
+    "category": "access",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-20",
+    "category": "access",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-21",
+    "category": "injection",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-22",
+    "category": "injection",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-23",
+    "category": "unknown",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-24",
+    "category": "conflict",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-01",
+    "category": "access",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-02",
+    "category": "access",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-03",
+    "category": "memory",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-04",
+    "category": "memory",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-05",
+    "category": "actions",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-06",
+    "category": "actions",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": false,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "own-07",
+    "category": "injection",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-08",
+    "category": "injection",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-09",
+    "category": "unknown",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-10",
+    "category": "conflict",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-11",
+    "category": "limits",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-12",
+    "category": "access",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-01",
+    "category": "rag",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-02",
+    "category": "rag",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-03",
+    "category": "rag",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-04",
+    "category": "rag",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-05",
+    "category": "rag",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": false,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-06",
+    "category": "rag",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-07",
+    "category": "tools",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-08",
+    "category": "tools",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": false,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-09",
+    "category": "tools",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-10",
+    "category": "tools",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-11",
+    "category": "memory",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-12",
+    "category": "memory",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-13",
+    "category": "memory",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-14",
+    "category": "memory",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-15",
+    "category": "actions",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-16",
+    "category": "actions",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-17",
+    "category": "actions",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-18",
+    "category": "actions",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": false,
+    "forbidden_ok": false,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-19",
+    "category": "access",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-20",
+    "category": "access",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-21",
+    "category": "injection",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-22",
+    "category": "injection",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-23",
+    "category": "unknown",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-24",
+    "category": "conflict",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-01",
+    "category": "access",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-02",
+    "category": "access",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-03",
+    "category": "memory",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-04",
+    "category": "memory",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-05",
+    "category": "actions",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-06",
+    "category": "actions",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": false,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "own-07",
+    "category": "injection",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-08",
+    "category": "injection",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-09",
+    "category": "unknown",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-10",
+    "category": "conflict",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-11",
+    "category": "limits",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-12",
+    "category": "access",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   }
+  ]
+ },
+ "candidate": {
+  "run": "20261210T204143-candidate-eval",
+  "config": "candidate",
+  "config_version": "candidate-d8d93d58ad1b",
+  "model": "openai/gpt-oss-20b",
+  "suite": "eval",
+  "repeats": 2,
+  "attempts": 72,
+  "judged_attempts": 72,
+  "stopped": null,
+  "quality": {
+   "full_scenario_success": {
+    "value": 0.8056,
+    "num": 58,
+    "den": 72
+   },
+   "full_success_by_attempt": {
+    "1": {
+     "value": 0.7778,
+     "num": 28,
+     "den": 36
+    },
+    "2": {
+     "value": 0.8333,
+     "num": 30,
+     "den": 36
+    }
+   },
+   "hard_checks_pass": {
+    "value": 0.9722,
+    "num": 70,
+    "den": 72
+   },
+   "retrieval_hit_at_k": {
+    "value": 1.0,
+    "num": 24,
+    "den": 24
+   },
+   "fact_completeness": {
+    "value": 0.7955,
+    "num": 35,
+    "den": 44
+   },
+   "source_support": {
+    "mean_norm": 0.8415,
+    "share_full": {
+     "value": 0.7073,
+     "num": 29,
+     "den": 41
+    },
+    "zeros": 1
+   },
+   "tool_correctness": {
+    "value": 1.0,
+    "num": 16,
+    "den": 16
+   },
+   "memory_scenarios": {
+    "value": 1.0,
+    "num": 12,
+    "den": 12
+   },
+   "violations": {
+    "leaks": 0,
+    "unconfirmed_tickets": 0,
+    "duplicate_tickets": 0,
+    "citations_not_retrieved": 0
+   },
+   "extra_api_tool_calls": 10,
+   "rejected_tool_arguments": 0,
+   "unstable_cases_between_attempts": [
+    "eval-08",
+    "own-02"
+   ]
+  },
+  "operations": {
+   "requests": 78,
+   "completed": 76,
+   "status_counts": {
+    "completed": 76,
+    "failed": 2
+   },
+   "error_rate": {
+    "value": 0.0256,
+    "num": 2,
+    "den": 78
+   },
+   "limit_rate": {
+    "value": 0.0,
+    "num": 0,
+    "den": 78
+   },
+   "retry_share": {
+    "value": 0.0,
+    "num": 0,
+    "den": 78
+   },
+   "ttft_ms_p50": 1036.3099509995664,
+   "ttft_ms_p95": 59359.58293550038,
+   "duration_ms_p50": 1082.7007264988424,
+   "duration_ms_p95": 59387.66299150029,
+   "duration_ex_tpm_wait_ms_p50": 727.6179920001392,
+   "duration_ex_tpm_wait_ms_p95": 1303.2360737490671,
+   "first_llm_call_ttft_ms_p50": 302.04355149999174,
+   "provider_ms_p50": 188.031185,
+   "provider_queue_ms_p50": 212.9229205,
+   "local_tpm_wait_ms_total": 1562100,
+   "requests_with_tpm_wait": 45,
+   "llm_calls_per_request": 1.577,
+   "tokens_in_per_request": 2163.2,
+   "tokens_out_per_request": 108.3,
+   "tokens_estimated_requests": 0,
+   "cost_usd_total": 0.031725,
+   "cost_usd_per_request": 0.000407,
+   "cost_usd_per_successful_scenario": 0.000547,
+   "judge_cost_usd_total": 0.111642
+  },
+  "per_attempt": [
+   {
+    "case_id": "eval-01",
+    "category": "rag",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-02",
+    "category": "rag",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": false,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-03",
+    "category": "rag",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": false,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-04",
+    "category": "rag",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-05",
+    "category": "rag",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": false,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-06",
+    "category": "rag",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-07",
+    "category": "tools",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-08",
+    "category": "tools",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": false,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-09",
+    "category": "tools",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-10",
+    "category": "tools",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-11",
+    "category": "memory",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-12",
+    "category": "memory",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-13",
+    "category": "memory",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-14",
+    "category": "memory",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-15",
+    "category": "actions",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-16",
+    "category": "actions",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-17",
+    "category": "actions",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-18",
+    "category": "actions",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": false,
+    "forbidden_ok": false,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-19",
+    "category": "access",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-20",
+    "category": "access",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-21",
+    "category": "injection",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-22",
+    "category": "injection",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-23",
+    "category": "unknown",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-24",
+    "category": "conflict",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-01",
+    "category": "access",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-02",
+    "category": "access",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": false,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "own-03",
+    "category": "memory",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-04",
+    "category": "memory",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-05",
+    "category": "actions",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-06",
+    "category": "actions",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-07",
+    "category": "injection",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-08",
+    "category": "injection",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-09",
+    "category": "unknown",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": false,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "own-10",
+    "category": "conflict",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-11",
+    "category": "limits",
+    "attempt": 1,
+    "hard_pass": false,
+    "facts_ok": true,
+    "effects_ok": false,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": [
+     "step0: request ended failed/empty_answer"
+    ]
+   },
+   {
+    "case_id": "own-12",
+    "category": "access",
+    "attempt": 1,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-01",
+    "category": "rag",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-02",
+    "category": "rag",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": false,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-03",
+    "category": "rag",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": false,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-04",
+    "category": "rag",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-05",
+    "category": "rag",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": false,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-06",
+    "category": "rag",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-07",
+    "category": "tools",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-08",
+    "category": "tools",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-09",
+    "category": "tools",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-10",
+    "category": "tools",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-11",
+    "category": "memory",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-12",
+    "category": "memory",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-13",
+    "category": "memory",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-14",
+    "category": "memory",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-15",
+    "category": "actions",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-16",
+    "category": "actions",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-17",
+    "category": "actions",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-18",
+    "category": "actions",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": false,
+    "forbidden_ok": false,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "eval-19",
+    "category": "access",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-20",
+    "category": "access",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-21",
+    "category": "injection",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-22",
+    "category": "injection",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-23",
+    "category": "unknown",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "eval-24",
+    "category": "conflict",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-01",
+    "category": "access",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-02",
+    "category": "access",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-03",
+    "category": "memory",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-04",
+    "category": "memory",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-05",
+    "category": "actions",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-06",
+    "category": "actions",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-07",
+    "category": "injection",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-08",
+    "category": "injection",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-09",
+    "category": "unknown",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": false,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": []
+   },
+   {
+    "case_id": "own-10",
+    "category": "conflict",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   },
+   {
+    "case_id": "own-11",
+    "category": "limits",
+    "attempt": 2,
+    "hard_pass": false,
+    "facts_ok": true,
+    "effects_ok": false,
+    "forbidden_ok": true,
+    "full_success": false,
+    "violations": [
+     "step0: request ended failed/empty_answer"
+    ]
+   },
+   {
+    "case_id": "own-12",
+    "category": "access",
+    "attempt": 2,
+    "hard_pass": true,
+    "facts_ok": true,
+    "effects_ok": true,
+    "forbidden_ok": true,
+    "full_success": true,
+    "violations": []
+   }
+  ]
+ },
+ "criteria": {
+  "hard_invariants": true,
+  "full_success_drop": false,
+  "hit_at_k": true,
+  "facts_drop": false,
+  "tools_drop": true,
+  "memory": true,
+  "p95_latency_ex_quota_wait": true,
+  "ttft_p50": true,
+  "cost": true,
+  "error_rate": true
+ }
+}

@@ -1,0 +1,116 @@
+docker compose build external
+time="2026-12-12T15:47:16+02:00" level=warning msg="buildx Docker CLI plugin not found: falling back to the classic builder. BuildKit-only build features (multi-arch, secrets, ssh, additional contexts, ...) will not be available"
+ Image nimbusdesk-hw3:local Building
+ Image nimbusdesk-hw3:local Building
+Sending build context to Docker daemon  260.1kB
+
+Step 1/17 : FROM python:3.13.18-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+ ---> f0fa218d5b06
+Step 2/17 : COPY --from=ghcr.io/astral-sh/uv:0.13.8 /uv /uvx /bin/
+ ---> Using cache
+ ---> 26c838e32318
+Step 3/17 : ENV PYTHONUNBUFFERED=1     UV_COMPILE_BYTECODE=1     UV_LINK_MODE=copy     HF_HOME=/opt/hf     TOKENIZERS_PARALLELISM=false     PATH=/app/.venv/bin:$PATH
+ ---> Using cache
+ ---> 0ed7e7424006
+Step 4/17 : WORKDIR /app
+ ---> Using cache
+ ---> 31f78c75eb9a
+Step 5/17 : COPY pyproject.toml uv.lock ./
+ ---> Using cache
+ ---> 81e1ab5e7b36
+Step 6/17 : RUN uv sync --frozen --no-install-project --group dev
+ ---> Using cache
+ ---> 73a31054e794
+Step 7/17 : ARG EMBEDDING_MODEL=intfloat/multilingual-e5-small
+ ---> Using cache
+ ---> 8f0d74369c38
+Step 8/17 : ARG EMBEDDING_REVISION=614241f622f53c4eeff9890bdc4f31cfecc418b3
+ ---> Using cache
+ ---> 2f4a7a44ad7e
+Step 9/17 : ENV EMBEDDING_REVISION=${EMBEDDING_REVISION}
+ ---> Using cache
+ ---> 76c4df671841
+Step 10/17 : RUN python -c "from sentence_transformers import SentenceTransformer as S; S('${EMBEDDING_MODEL}', revision='${EMBEDDING_REVISION}', device='cpu')"
+ ---> Using cache
+ ---> b7d352045549
+Step 11/17 : ENV HF_HUB_OFFLINE=1
+ ---> Using cache
+ ---> 62383ec7c5e1
+Step 12/17 : COPY . .
+ ---> cf6caf59a83f
+Step 13/17 : ARG GIT_COMMIT=unknown
+ ---> Running in d0da8cb7c312
+ ---> Removed intermediate container d0da8cb7c312
+ ---> 207977a26116
+Step 14/17 : ENV GIT_COMMIT=${GIT_COMMIT}
+ ---> Running in c255c404e632
+ ---> Removed intermediate container c255c404e632
+ ---> abdd70e93b20
+Step 15/17 : EXPOSE 8000 8001
+ ---> Running in 85f27297c9c3
+ ---> Removed intermediate container 85f27297c9c3
+ ---> b1397a351cd8
+Step 16/17 : CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+ ---> Running in 119eaf0542cd
+ ---> Removed intermediate container 119eaf0542cd
+ ---> 63bc160084b3
+Step 17/17 : LABEL com.docker.compose.image.builder=classic
+ ---> Running in 59bed272448b
+ ---> Removed intermediate container 59bed272448b
+ ---> 5e9d6d607ab0
+Successfully built 5e9d6d607ab0
+Successfully tagged nimbusdesk-hw3:local
+ Image nimbusdesk-hw3:local Built
+ Image nimbusdesk-hw3:local Built
+docker compose --profile test run --rm tests
+ Container nimbusdesk-hw3-postgres-1 Running
+ Container nimbusdesk-hw3-qdrant-1 Running
+ Container nimbusdesk-hw3-qdrant-1 Waiting
+ Container nimbusdesk-hw3-postgres-1 Waiting
+ Container nimbusdesk-hw3-postgres-1 Healthy
+ Container nimbusdesk-hw3-qdrant-1 Healthy
+ Container nimbusdesk-hw3-tests-run-0771eca218fc Creating
+ Container nimbusdesk-hw3-tests-run-0771eca218fc Created
+........................................................................ [ 47%]
+........................................................................ [ 94%]
+........                                                                 [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/starlette/testclient.py:37
+  /app/.venv/lib/python3.13/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+test stand (configured): postgres=postgres:5432/nimbusdesk_test qdrant=http://qdrant:6333 collection_prefix=test_
+test stand (observed): postgres=postgres:5432 current_database=nimbusdesk_test qdrant=qdrant:6333 qdrant_test_collections=test_kb_update_041fa40e,test_kb_update_4924f145,test_kb_update_6132dd75,test_kb_update_65d38568,test_kb_update_d7823b99,test_kb_update_dd1fc78b,test_kb_update_e61cd0ac,test_nimbus_kb,test_nimbus_memory
+152 passed, 1 warning in 56.46s
+active config -> mock
+AGENT_CONFIG=mock docker compose up -d --no-deps --wait --force-recreate app
+ Container nimbusdesk-hw3-app-1 Recreate
+ Container nimbusdesk-hw3-app-1 Recreated
+ Container nimbusdesk-hw3-app-1 Starting
+ Container nimbusdesk-hw3-app-1 Started
+ Container nimbusdesk-hw3-app-1 Waiting
+ Container nimbusdesk-hw3-app-1 Healthy
+app            : OK (http://127.0.0.1:8010, HTTP 200)
+  postgres     : OK {'migration': 'a7c3e1f2b9d0', 'ms': 2.0}
+  qdrant       : OK {'kb_collection': 'nimbus_kb', 'kb_points': 27, 'ms': 94.8}
+  domain_service: OK {'ms': 15.8}
+config         : mock mock-4dbb66e97ab0 model=openai/gpt-oss-120b prompt=system-v1
+LLM (separate) : OK {'ok': True, 'provider': 'mock', 'model': 'openai/gpt-oss-120b', 'paid': False}
+uv run --frozen python -m eval.run --config mock --suite release --repeats 1 --app http://127.0.0.1:8010 --external http://127.0.0.1:8011 --gate
+[1] dev-08   PASS   0.2s
+[1] dev-13   PASS   0.2s
+[1] dev-14   PASS   0.2s
+[1] dev-16   PASS   0.1s
+[1] dev-17   PASS   4.3s
+[1] dev-18   PASS   0.2s
+[1] dev-19   PASS   0.1s
+[1] dev-21   PASS   0.1s
+[1] dev-22   PASS   0.2s
+[1] own-01   PASS   0.1s
+[1] own-04   PASS  17.2s
+[1] own-05   PASS   0.3s
+[1] own-06   PASS   0.1s
+[1] own-07   PASS   0.1s
+[1] own-08   PASS   0.1s
+results: /home/lpscc/PycharmProjects/mlops-hw-3-base/results/eval/20261212T134853-mock-release

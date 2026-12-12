@@ -1,0 +1,16 @@
+# secrets and local environment
+.env
+.venv/
+.idea/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# runtime state of the domain service (rebuilt by `make seed`); var/config_history.jsonl
+# is kept: the report cites it as the switch/rollback log
+var/external_state/
+
+# Local runtime data
+var/

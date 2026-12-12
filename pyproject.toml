@@ -1,0 +1,48 @@
+[project]
+name = "nimbusdesk-agent"
+version = "0.2.0"
+description = "NimbusDesk support agent: RAG, memory, tools, streaming, evaluation"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "alembic>=1.14,<2",
+    "asyncpg>=0.30,<1",
+    "fastapi==0.115.12",
+    "httpx>=0.28,<1",
+    "opentelemetry-api>=1.30,<2",
+    "opentelemetry-sdk>=1.30,<2",
+    "opentelemetry-exporter-otlp-proto-http>=1.30,<2",
+    "pydantic>=2.10,<3",
+    "pydantic-settings==2.16.4",
+    "pyyaml>=6,<7",
+    "qdrant-client==1.16.2",
+    "sentence-transformers>=6.3.0",
+    "sqlalchemy[asyncio]>=2.0,<3",
+    "torch>=2.6",
+    "uvicorn[standard]==0.34.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+# CPU-only torch: the embedding model is small, GPU is not required,
+# and the CUDA wheels would add several GiB to the image.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+markers = [
+    "llm: requires a real LLM provider key (never run by `make test`)",
+]

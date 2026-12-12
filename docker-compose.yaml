@@ -1,0 +1,110 @@
+name: nimbusdesk-hw3
+
+x-app-env: &app-env
+  DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-nimbusdesk}
+  QDRANT_URL: http://qdrant:6333
+  EXTERNAL_SERVICE_URL: http://external:8001
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+  ADMIN_TOKEN: ${ADMIN_TOKEN:?run `make env` first}
+  USER_TOKENS: ${USER_TOKENS:?run `make env` first}
+  TICKET_GRANT_SECRET: ${TICKET_GRANT_SECRET:?run `make env` first}
+  TEST_MODE: ${TEST_MODE:-false}  # the study stand sets TEST_MODE=true in .env (make env)
+
+services:
+  postgres:
+    image: postgres:17.6-alpine@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-nimbusdesk}
+    ports: ["127.0.0.1:${PG_PORT:-5433}:5432"]  # host port: not the generic 5432 (see tests/stand_config.py)
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-nimbusdesk}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  qdrant:
+    image: qdrant/qdrant:v1.16.2@sha256:dab6de32f7b2cc599985a7c764db3e8b062f70508fb85ca074aa856f829bf335
+    restart: unless-stopped
+    ports: ["127.0.0.1:${QDRANT_PORT:-6335}:6333"]  # host port: not the generic 6333
+    volumes: [qdrant_data:/qdrant/storage]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e
+    restart: unless-stopped
+    command: ["--config", "/etc/jaeger/config.yaml"]
+    user: "0:0"
+    volumes:
+      - ./deploy/jaeger.yaml:/etc/jaeger/config.yaml:ro
+      - jaeger_data:/badger
+    ports:
+      - "127.0.0.1:${JAEGER_UI_PORT:-16686}:16686"
+
+  external:
+    build: {context: ., args: {GIT_COMMIT: "${GIT_COMMIT:-unknown}"}}
+    image: nimbusdesk-hw3:local
+    restart: unless-stopped
+    command: ["uvicorn", "external_service.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      STATE_DIR: /state
+      SEED_PATH: /app/data/service_state.json
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?run `make env` first}
+      USER_TOKENS: ${USER_TOKENS:?run `make env` first}
+      TICKET_GRANT_SECRET: ${TICKET_GRANT_SECRET:?run `make env` first}
+      TEST_MODE: ${TEST_MODE:-false}
+      LOST_RESPONSE_WAIT_S: "30"
+    volumes: [external_state:/state]
+    ports: ["127.0.0.1:${EXTERNAL_PORT:-8001}:8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    image: nimbusdesk-hw3:local
+    restart: unless-stopped
+    environment:
+      <<: *app-env
+      AGENT_CONFIG: ${AGENT_CONFIG:-baseline}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    ports: ["127.0.0.1:${APP_PORT:-8000}:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+      external: {condition: service_healthy}
+      jaeger: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live')"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  # `make test`: functional tests inside the network, mock LLM, isolated DB/collections.
+  tests:
+    image: nimbusdesk-hw3:local
+    profiles: ["test"]
+    environment:
+      # Test endpoints inside the compose network (validated by tests/stand_config.py);
+      # the tests derive DATABASE_URL / QDRANT_URL from these, never the reverse.
+      TEST_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/nimbusdesk_test
+      TEST_QDRANT_URL: http://qdrant:6333
+      TEST_MODE: "true"  # explicit; tests/conftest.py sets it as well
+    command: ["pytest", "-q", "-p", "no:cacheprovider"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  jaeger_data:
+  external_state:

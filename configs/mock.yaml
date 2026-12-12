@@ -1,0 +1,79 @@
+# конфигурация имитатора для тестов, проверок перед выпуском и проверки сбоев без платных вызовов.
+# все параметры, влияющие на поведение агента, хранятся здесь и версионируются:
+# config_version вычисляется по этому файлу, системному промпту и схемам инструментов.
+# версия записывается в каждую запись запроса и трассировку.
+name: mock
+description: >
+  Simulator version: deterministic rule-based mock provider (no network, no
+  paid calls); retrieval, memory, tools and budgets as in baseline, short
+  retry delays and no TPM limiter. llm.model is only recorded as a label;
+  no model is called.
+
+llm:
+  provider: mock                   # детерминированный имитатор без сетевых вызовов
+  base_url: https://api.groq.com/openai/v1
+  api_key_env: GROQ_API_KEY        # сам ключ в конфигурации не хранится
+  model: openai/gpt-oss-120b
+  temperature: 0.2
+  top_p: 1.0
+  seed: 7                          # seed провайдера; не гарантирует одинаковый результат
+  reasoning_effort: low
+  max_output_tokens: 900
+  request_timeout_s: 40            # таймаут одного http-вызова llm вместе с потоком
+  first_token_timeout_s: 25
+  max_retries: 3                   # повторы одного вызова llm только при 429, 5xx и таймаутах
+  retry_base_delay_s: 0.05
+  retry_max_delay_s: 0.2
+  tpm_limit: 0                     # ограничение токенов в минуту отключено
+  context_window: 131072
+
+prompt:
+  system_file: prompts/system_v1.md
+  version: system-v1
+
+tools:
+  schema_version: tools-v1
+
+retrieval:
+  embedding_model: intfloat/multilingual-e5-small
+  collection: nimbus_kb
+  chunk_max_chars: 420
+  chunk_overlap_sentences: 1
+  prefetch: true                   # доверенный код всегда выполняет поиск по сообщению пользователя
+  candidates: 8                    # количество исходных результатов из векторной базы
+  top_k: 4                         # количество результатов, передаваемых модели после фильтрации
+  min_score: 0.82                  # косинусное сходство; порог настроен по dev-прогону
+  injection_policy: quarantine     # quarantine | drop | pass
+
+memory:
+  collection: nimbus_memory
+  top_k: 3
+  min_score: 0.78
+
+context:
+  max_input_tokens: 6000           # оценка перед каждым вызовом llm: количество символов делится на 3
+  history_messages: 6
+  max_doc_chars_total: 2400
+  max_memory_chars_total: 600
+
+budget:
+  max_llm_calls: 4                 # максимум вызовов llm на один запрос пользователя
+  max_tool_calls: 5
+  max_identical_tool_calls: 1      # одинаковый вызов инструмента с теми же аргументами выполняется один раз
+  max_request_seconds: 90
+  max_user_message_chars: 2000
+  max_concurrent_requests: 4       # максимум параллельных запросов в одном процессе
+  queue_timeout_s: 30
+
+external:
+  timeout_s: 5
+  write_timeout_s: 4
+  max_retries: 2
+
+pricing:
+  currency: USD
+  input_per_mtok: 0.33
+  output_per_mtok: 0.71
+  source: https://console.groq.com/docs/models
+  retrieved: "2026-12-10"
+  note: free tier is used for the experiments; costs are list-price estimates

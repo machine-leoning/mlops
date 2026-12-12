@@ -1,0 +1,22 @@
+{
+ "run_id": "20261210T201145-baseline-eval",
+ "run_tag": "201145",
+ "config": "baseline",
+ "suite": "eval",
+ "repeats": 2,
+ "app_config": {
+  "name": "baseline",
+  "version": "baseline-3748fa06c6f5",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "system-v1"
+ },
+ "k": 4,
+ "started_at": "2026-12-10T20:11:45.145849+00:00",
+ "case_files": {
+  "data/cases_eval.jsonl": "c113962a3efc",
+  "eval/cases_own.jsonl": "f4ed7ea660fb"
+ },
+ "corpus_hash": "69820e08330a",
+ "randomness": "temperature/top_p/seed from the config; provider-side sampling is not fully deterministic",
+ "finished_at": "2026-12-10T20:41:13.283316+00:00"
+}

@@ -1,0 +1,22 @@
+{
+ "run_id": "20261210T204143-candidate-eval",
+ "run_tag": "204143",
+ "config": "candidate",
+ "suite": "eval",
+ "repeats": 2,
+ "app_config": {
+  "name": "candidate",
+  "version": "candidate-d8d93d58ad1b",
+  "model": "openai/gpt-oss-20b",
+  "prompt_version": "system-v1"
+ },
+ "k": 4,
+ "started_at": "2026-12-10T20:41:43.702564+00:00",
+ "case_files": {
+  "data/cases_eval.jsonl": "c113962a3efc",
+  "eval/cases_own.jsonl": "f4ed7ea660fb"
+ },
+ "corpus_hash": "69820e08330a",
+ "randomness": "temperature/top_p/seed from the config; provider-side sampling is not fully deterministic",
+ "finished_at": "2026-12-10T21:10:10.185882+00:00"
+}

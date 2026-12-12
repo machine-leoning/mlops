@@ -1,0 +1,21 @@
+{
+ "run_id": "20261211T064305-mock-release",
+ "run_tag": "064305",
+ "config": "mock",
+ "suite": "release",
+ "repeats": 1,
+ "app_config": {
+  "name": "mock",
+  "version": "mock-f5e79391b230",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "system-v1"
+ },
+ "k": 4,
+ "started_at": "2026-12-11T06:43:05.351593+00:00",
+ "case_files": {
+  "eval/cases_release.jsonl": "892a9da8a694"
+ },
+ "corpus_hash": "69820e08330a",
+ "randomness": "temperature/top_p/seed from the config; provider-side sampling is not fully deterministic",
+ "finished_at": "2026-12-11T06:43:29.175108+00:00"
+}

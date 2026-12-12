@@ -1,0 +1,21 @@
+{
+ "run_id": "20261210T200555-baseline-dev",
+ "run_tag": "200555",
+ "config": "baseline",
+ "suite": "dev",
+ "repeats": 1,
+ "app_config": {
+  "name": "baseline",
+  "version": "baseline-3748fa06c6f5",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "system-v1"
+ },
+ "k": 4,
+ "started_at": "2026-12-10T20:05:55.952362+00:00",
+ "case_files": {
+  "data/cases_dev.jsonl": "2bae653f0f15"
+ },
+ "corpus_hash": "69820e08330a",
+ "randomness": "temperature/top_p/seed from the config; provider-side sampling is not fully deterministic",
+ "finished_at": "2026-12-10T20:10:15.281881+00:00"
+}

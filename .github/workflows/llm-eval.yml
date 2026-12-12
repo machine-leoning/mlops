@@ -1,0 +1,39 @@
+name: llm-eval
+on:
+  workflow_dispatch:
+    inputs:
+      config: {description: "config to evaluate (candidate is gated against baseline)", default: candidate}
+      repeats: {description: "attempts per scenario", default: "2"}
+permissions:
+  contents: read
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    environment: llm
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {version: "0.13.8"}
+      - name: Create .env with the provider key from the protected environment
+        env: {GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}"}
+        run: |
+          make env
+          sed -i "s|^GROQ_API_KEY=.*|GROQ_API_KEY=${GROQ_API_KEY}|" .env
+      - run: make up
+      - name: Baseline eval + judge
+        run: |
+          make eval CONFIG=baseline REPEATS=${{ inputs.repeats }}
+          make judge RUN=$(ls -d results/eval/*-baseline-eval | tail -1)
+      - name: Candidate eval + judge
+        if: inputs.config != 'baseline'
+        run: |
+          make eval CONFIG=${{ inputs.config }} REPEATS=${{ inputs.repeats }}
+          make judge RUN=$(ls -d results/eval/*-${{ inputs.config }}-eval | tail -1)
+      - name: Gate (configs/release_criteria.yaml)
+        if: inputs.config != 'baseline'
+        run: make release-check-llm CONFIG=${{ inputs.config }}
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: llm-eval-results, path: results}

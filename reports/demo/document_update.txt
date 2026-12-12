@@ -1,0 +1,206 @@
+
+== 1. initial indexing of the corpus copy
+{
+ "collection": "demo_kb_update",
+ "index_version": "kb-ca9ab20737",
+ "documents": 27,
+ "indexed": 27,
+ "skipped_unchanged": 0,
+ "chunks_written": 27,
+ "activated": 22,
+ "deactivated": 0,
+ "points_total": 27,
+ "active_documents": 22
+}
+
+== 2. same corpus again (expect indexed=0, points_total unchanged)
+{
+ "collection": "demo_kb_update",
+ "index_version": "kb-ca9ab20737",
+ "documents": 27,
+ "indexed": 0,
+ "skipped_unchanged": 27,
+ "chunks_written": 0,
+ "activated": 0,
+ "deactivated": 0,
+ "points_total": 27,
+ "active_documents": 22
+}
+
+== sso before update
+{
+ "store": [
+  {
+   "chunk_id": "sso:v1:c0",
+   "is_active": true
+  }
+ ],
+ "search": {
+  "query": "Доступен ли SAML SSO на тарифе Team?",
+  "passed": [
+   "sso v1"
+  ],
+  "candidates": [
+   [
+    "sso",
+    1,
+    "passed"
+   ],
+   [
+    "public_links",
+    2,
+    "below_threshold"
+   ],
+   [
+    "storage_quota",
+    1,
+    "below_threshold"
+   ],
+   [
+    "plan_changes",
+    1,
+    "below_threshold"
+   ],
+   [
+    "linux_client",
+    1,
+    "below_threshold"
+   ],
+   [
+    "api_limits",
+    2,
+    "below_threshold"
+   ]
+  ]
+ }
+}
+
+== 3. sso v2 published, v1 marked obsolete (expect indexed=2: v2 new + v1 status, others skipped)
+{
+ "collection": "demo_kb_update",
+ "index_version": "kb-a203e98b27",
+ "documents": 28,
+ "indexed": 2,
+ "skipped_unchanged": 26,
+ "chunks_written": 2,
+ "activated": 1,
+ "deactivated": 1,
+ "points_total": 28,
+ "active_documents": 22
+}
+
+== sso after update
+{
+ "store": [
+  {
+   "chunk_id": "sso:v1:c0",
+   "is_active": false
+  },
+  {
+   "chunk_id": "sso:v2:c0",
+   "is_active": true
+  }
+ ],
+ "search": {
+  "query": "Доступен ли SAML SSO на тарифе Team?",
+  "passed": [
+   "sso v2"
+  ],
+  "candidates": [
+   [
+    "sso",
+    2,
+    "passed"
+   ],
+   [
+    "public_links",
+    2,
+    "below_threshold"
+   ],
+   [
+    "storage_quota",
+    1,
+    "below_threshold"
+   ],
+   [
+    "plan_changes",
+    1,
+    "below_threshold"
+   ],
+   [
+    "linux_client",
+    1,
+    "below_threshold"
+   ],
+   [
+    "api_limits",
+    2,
+    "below_threshold"
+   ]
+  ]
+ }
+}
+
+== 4. linux_client removed from the corpus (expect deactivated=1)
+{
+ "collection": "demo_kb_update",
+ "index_version": "kb-501bc08a76",
+ "documents": 27,
+ "indexed": 0,
+ "skipped_unchanged": 27,
+ "chunks_written": 0,
+ "activated": 0,
+ "deactivated": 1,
+ "points_total": 28,
+ "active_documents": 21
+}
+
+== linux_client after removal
+{
+ "store": [
+  {
+   "chunk_id": "linux_client:v1:c0",
+   "is_active": false
+  }
+ ],
+ "search": {
+  "query": "Есть ли настольный клиент NimbusDesk для Linux?",
+  "passed": [
+   "deleted_retention v2"
+  ],
+  "candidates": [
+   [
+    "deleted_retention",
+    2,
+    "passed"
+   ],
+   [
+    "sso",
+    2,
+    "below_threshold"
+   ],
+   [
+    "imported_access_note",
+    1,
+    "below_threshold"
+   ],
+   [
+    "storage_quota",
+    1,
+    "below_threshold"
+   ],
+   [
+    "account_security",
+    1,
+    "below_threshold"
+   ],
+   [
+    "roles",
+    1,
+    "below_threshold"
+   ]
+  ]
+ }
+}
+
+demo collection demo_kb_update and its registry rows removed

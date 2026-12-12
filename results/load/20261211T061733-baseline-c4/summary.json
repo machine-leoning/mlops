@@ -1,0 +1,61 @@
+{
+ "run_id": "20261211T061733-baseline-c4",
+ "config": "baseline",
+ "config_version": "baseline-3748fa06c6f5",
+ "model": "openai/gpt-oss-120b",
+ "concurrency": 4,
+ "requests": 30,
+ "warmup": 2,
+ "mix": [
+  [
+   "alice",
+   "Какой максимальный размер одного файла на тарифе Team?"
+  ],
+  [
+   "anton",
+   "Сколько дней хранятся удалённые файлы в корзине на тарифе Team?"
+  ],
+  [
+   "boris",
+   "Есть ли настольный клиент для Linux?"
+  ],
+  [
+   "alice",
+   "Сколько запросов в минуту разрешено к API на тарифе Team?"
+  ],
+  [
+   "alice",
+   "Какой у нашей организации тариф?"
+  ],
+  [
+   "anton",
+   "Как включить двухфакторную аутентификацию?"
+  ]
+ ],
+ "namespace": "load-20261211t061733-c4",
+ "app_fault": null,
+ "started_at": "2026-12-11T06:17:33.910510+00:00",
+ "wall_s": 364.5,
+ "success_rate": {
+  "value": 0.7667,
+  "num": 23,
+  "den": 30
+ },
+ "status_counts": {
+  "completed": 23,
+  "limit_exceeded": 7
+ },
+ "stop_reasons": {
+  "answer": 23,
+  "local_rate_limit": 7
+ },
+ "throughput_rpm": 3.79,
+ "ttft_ms_p50": 59517.992118999246,
+ "ttft_ms_p95": 61224.73257019883,
+ "total_ms_p50": 59644.828754993796,
+ "total_ms_p95": 61370.83464479729,
+ "server_queue_ms_p95": 8.82145175128243,
+ "tokens_total": 42953,
+ "cost_usd_total": 0.014981,
+ "finished_at": "2026-12-11T06:24:37.372277+00:00"
+}

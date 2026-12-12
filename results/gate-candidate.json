@@ -1,0 +1,17 @@
+{
+ "baseline_run": "20261210T201145-baseline-eval",
+ "candidate_run": "20261210T204143-candidate-eval",
+ "criteria": {
+  "hard_invariants": true,
+  "full_success_drop": false,
+  "hit_at_k": true,
+  "facts_drop": false,
+  "tools_drop": true,
+  "memory": true,
+  "p95_latency_ex_quota_wait": true,
+  "ttft_p50": true,
+  "cost": true,
+  "error_rate": true
+ },
+ "decision": "reject"
+}
