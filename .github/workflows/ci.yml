@@ -20,6 +20,8 @@ jobs:
           sed -i 's/^AGENT_CONFIG=.*/AGENT_CONFIG=mock/' .env
       - name: Start stack
         run: make up
+      - name: Seed knowledge base and domain data
+        run: make seed
       - name: Release check (tests + simulator scenario suite, hard gate)
         run: make release-check
       - name: Upload results
